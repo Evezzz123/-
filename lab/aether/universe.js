@@ -6,6 +6,7 @@ const energyReadout = document.querySelector("#energy-readout");
 const fpsReadout = document.querySelector("#fps-readout");
 const soundButton = document.querySelector("#sound-button");
 const soundLabel = document.querySelector("#sound-label");
+const viewButton = document.querySelector("#view-button");
 const saveButton = document.querySelector("#save-button");
 const hideButton = document.querySelector("#hide-button");
 const showButton = document.querySelector("#show-button");
@@ -66,10 +67,10 @@ gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
 const state = {
   targetForm: 0,
   currentForm: 0,
-  pointerX: 0.72,
-  pointerY: 0.52,
-  smoothX: 0.72,
-  smoothY: 0.52,
+  pointerX: 0.5,
+  pointerY: 0.5,
+  smoothX: 0.5,
+  smoothY: 0.5,
   pulse: 0,
   warp: 0,
   soundOn: false,
@@ -140,6 +141,14 @@ function triggerPulse(event) {
   if (event) updatePointer(event);
   document.body.classList.add("is-pressed");
   window.setTimeout(() => document.body.classList.remove("is-pressed"), 220);
+}
+
+function resetView() {
+  state.pointerX = 0.5;
+  state.pointerY = 0.5;
+  state.smoothX = 0.5;
+  state.smoothY = 0.5;
+  state.pulse = 0.32;
 }
 
 async function toggleSound() {
@@ -356,6 +365,7 @@ formButtons.forEach((button) => {
 });
 
 soundButton.addEventListener("click", toggleSound);
+viewButton.addEventListener("click", resetView);
 saveButton.addEventListener("click", saveFrame);
 hideButton.addEventListener("click", toggleInterface);
 showButton.addEventListener("click", toggleInterface);
@@ -365,6 +375,7 @@ window.addEventListener("keydown", (event) => {
   if (key === "f") setForm((state.targetForm + 1) % 3);
   if (key === "s") toggleSound();
   if (key === "h") toggleInterface();
+  if (key === "0") resetView();
 });
 window.addEventListener("resize", resize);
 
@@ -523,7 +534,7 @@ function particleVertexShaderSource() {
       (a_seed.w - 0.5) * (0.12 + 1.3 * exp(-radial * 2.3)),
       sin(angle) * radial * 4.35
     );
-    galaxy.yz = rotate2d(0.9 + (u_pointer.y - 0.5) * 0.25) * galaxy.yz;
+    galaxy.yz = rotate2d(0.26 + (u_pointer.y - 0.5) * 0.25) * galaxy.yz;
 
     float depth = (a_seed.w - 0.5) * 11.0;
     float radius = 0.72 + pow(a_seed.y, 0.72) * 2.65;
