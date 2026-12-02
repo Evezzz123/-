@@ -2,6 +2,10 @@ const canvas = document.querySelector("#universe");
 const particleCountLabel = document.querySelector("#particle-count");
 const formNumber = document.querySelector("#form-number");
 const formButtons = [...document.querySelectorAll(".form-button")];
+const chapterNumber = document.querySelector("#chapter-number");
+const chapterName = document.querySelector("#chapter-name");
+const chapterLine = document.querySelector("#chapter-line");
+const chapterNote = document.querySelector("#chapter-note");
 const energyReadout = document.querySelector("#energy-readout");
 const fpsReadout = document.querySelector("#fps-readout");
 const zoomReadout = document.querySelector("#zoom-readout");
@@ -121,6 +125,27 @@ const formColors = [
   ["#ff7b48", "255, 123, 72"],
 ];
 
+const scenes = [
+  {
+    name: "GRAVITY",
+    line: "一些光，<br>正在靠近。",
+    note: "黑暗不是空的，它只是还没有被看见。",
+    filter: 520,
+  },
+  {
+    name: "VORTEX",
+    line: "所有旋转，<br>最后都朝向中心。",
+    note: "越靠近，越分不清终点和开始。",
+    filter: 780,
+  },
+  {
+    name: "TIDE",
+    line: "没有岸，<br>只有起伏的光。",
+    note: "远处的波纹，正慢慢靠近。",
+    filter: 410,
+  },
+];
+
 function resize() {
   const ratio = Math.min(window.devicePixelRatio || 1, 1.8);
   const width = Math.floor(window.innerWidth * ratio);
@@ -141,6 +166,19 @@ function setForm(index) {
   const [color, rgb] = formColors[index];
   document.documentElement.style.setProperty("--accent", color);
   document.documentElement.style.setProperty("--accent-rgb", rgb);
+
+  const scene = scenes[index];
+  chapterNumber.textContent = String(index + 1).padStart(2, "0");
+  chapterName.textContent = scene.name;
+  chapterLine.innerHTML = scene.line;
+  chapterNote.textContent = scene.note;
+
+  if (state.audio?.filter) {
+    state.audio.filter.frequency.linearRampToValueAtTime(
+      scene.filter,
+      state.audio.context.currentTime + 0.8,
+    );
+  }
 }
 
 function updatePointer(event) {
@@ -265,7 +303,7 @@ function createAmbientAudio() {
   noiseGain.connect(master);
   noiseSource.start();
 
-  return { context, master, analyser };
+  return { context, master, filter, analyser };
 }
 
 function updateAudioLevel() {

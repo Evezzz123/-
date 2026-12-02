@@ -165,11 +165,65 @@ body.is-pressed .ambient-cursor {
   pointer-events: none;
 }
 
+.chapter-copy {
+  position: absolute;
+  left: clamp(24px, 5.4vw, 82px);
+  top: 126px;
+  width: 280px;
+}
+
+.chapter-label {
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.13em;
+}
+
+.chapter-label::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.chapter-line {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+  line-height: 1.22;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+
+.chapter-note {
+  max-width: 230px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
 .intro {
   position: absolute;
   left: clamp(24px, 5.4vw, 82px);
   bottom: 13vh;
   width: min(550px, 44vw);
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 82px 0 84px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(245, 244, 236, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(245, 244, 236, 0.045) 1px, transparent 1px);
+  background-size: 12.5vw 12.5vw;
+  mask-image: radial-gradient(circle at 50% 48%, transparent 28%, black 100%);
+  opacity: 0.34;
 }
 
 .eyebrow {
@@ -179,9 +233,6 @@ body.is-pressed .ambient-cursor {
   font-size: 9px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0;
-  transform: translateY(12px);
-  animation: reveal 700ms 300ms ease forwards;
 }
 
 .intro h1 {
@@ -193,9 +244,6 @@ body.is-pressed .ambient-cursor {
   letter-spacing: -0.13em;
   font-weight: 800;
   text-shadow: 0 0 80px rgba(0, 0, 0, 0.55);
-  opacity: 0;
-  transform: translateY(18px);
-  animation: reveal 900ms 420ms ease forwards;
 }
 
 .intro h1 em {
@@ -211,9 +259,6 @@ body.is-pressed .ambient-cursor {
   color: rgba(245, 244, 236, 0.64);
   font-size: 12px;
   line-height: 1.8;
-  opacity: 0;
-  transform: translateY(12px);
-  animation: reveal 700ms 560ms ease forwards;
 }
 
 .form-nav {
@@ -467,13 +512,6 @@ body.is-pressed .ambient-cursor {
 .preview-mode .stage,
 .preview-mode .control-bar,
 .preview-mode .ambient-cursor,
-@keyframes reveal {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes pulse {
   50% {
     opacity: 0.24;
@@ -517,6 +555,24 @@ body.is-pressed .ambient-cursor {
     width: calc(100% - 40px);
   }
 
+  .chapter-copy {
+    left: 20px;
+    top: 92px;
+    width: 210px;
+  }
+
+  .chapter-label {
+    margin-bottom: 12px;
+  }
+
+  .chapter-line {
+    font-size: 1.3rem;
+  }
+
+  .chapter-note {
+    display: none;
+  }
+
   .eyebrow {
     margin-bottom: 15px;
     font-size: 7px;
@@ -537,6 +593,10 @@ body.is-pressed .ambient-cursor {
     right: 20px;
     top: 92px;
     transform: none;
+  }
+
+  .stage::after {
+    background-size: 33vw 33vw;
   }
 
   .form-nav > p {
