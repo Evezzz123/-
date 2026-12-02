@@ -4,6 +4,7 @@ const formNumber = document.querySelector("#form-number");
 const formButtons = [...document.querySelectorAll(".form-button")];
 const energyReadout = document.querySelector("#energy-readout");
 const fpsReadout = document.querySelector("#fps-readout");
+const zoomReadout = document.querySelector("#zoom-readout");
 const soundButton = document.querySelector("#sound-button");
 const soundLabel = document.querySelector("#sound-label");
 const viewButton = document.querySelector("#view-button");
@@ -73,6 +74,16 @@ const state = {
   smoothY: 0.5,
   pulse: 0,
   warp: 0,
+  orbitYaw: 0,
+  orbitPitch: 0,
+  targetYaw: 0,
+  targetPitch: 0,
+  zoom: 1,
+  targetZoom: 1,
+  dragging: false,
+  lastPointerX: 0,
+  lastPointerY: 0,
+  dragDistance: 0,
   soundOn: false,
   audio: null,
   analyser: null,
@@ -96,6 +107,8 @@ const uniforms = {
     pointer: gl.getUniformLocation(particleProgram, "u_pointer"),
     form: gl.getUniformLocation(particleProgram, "u_form"),
     pulse: gl.getUniformLocation(particleProgram, "u_pulse"),
+    orbit: gl.getUniformLocation(particleProgram, "u_orbit"),
+    zoom: gl.getUniformLocation(particleProgram, "u_zoom"),
     pixelRatio: gl.getUniformLocation(particleProgram, "u_pixelRatio"),
     layer: gl.getUniformLocation(particleProgram, "u_layer"),
     audio: gl.getUniformLocation(particleProgram, "u_audio"),
@@ -136,6 +149,42 @@ function updatePointer(event) {
   cursor.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
 }
 
+function handlePointerDown(event) {
+  state.dragging = true;
+  state.lastPointerX = event.clientX;
+  state.lastPointerY = event.clientY;
+  state.dragDistance = 0;
+  canvas.setPointerCapture(event.pointerId);
+  document.body.classList.add("is-dragging");
+  updatePointer(event);
+}
+
+function handlePointerMove(event) {
+  updatePointer(event);
+  if (!state.dragging) return;
+
+  const deltaX = event.clientX - state.lastPointerX;
+  const deltaY = event.clientY - state.lastPointerY;
+  state.lastPointerX = event.clientX;
+  state.lastPointerY = event.clientY;
+  state.dragDistance += Math.hypot(deltaX, deltaY);
+  state.targetYaw += deltaX * 0.009;
+  state.targetPitch = Math.max(
+    -Math.PI / 2 + 0.04,
+    Math.min(Math.PI / 2 - 0.04, state.targetPitch - deltaY * 0.008),
+  );
+}
+
+function handlePointerUp(event) {
+  if (!state.dragging) return;
+  if (state.dragDistance < 7) triggerPulse(event);
+  state.dragging = false;
+  document.body.classList.remove("is-dragging");
+  if (canvas.hasPointerCapture(event.pointerId)) {
+    canvas.releasePointerCapture(event.pointerId);
+  }
+}
+
 function triggerPulse(event) {
   state.pulse = 1;
   if (event) updatePointer(event);
@@ -144,12 +193,14 @@ function triggerPulse(event) {
 }
 
 function resetView() {
-  setForm(0);
-  state.pointerX = 0.5;
-  state.pointerY = 0.5;
-  state.smoothX = 0.5;
-  state.smoothY = 0.5;
+  state.orbitYaw = 0;
+  state.orbitPitch = 0;
+  state.targetYaw = 0;
+  state.targetPitch = 0;
+  state.zoom = 1;
+  state.targetZoom = 1;
   state.pulse = 0.32;
+  zoomReadout.textContent = "1.00×";
 }
 
 async function toggleSound() {
@@ -263,6 +314,9 @@ function render(now) {
   state.currentForm += (state.targetForm - state.currentForm) * easing * 0.24;
   state.smoothX += (state.pointerX - state.smoothX) * easing * 0.5;
   state.smoothY += (state.pointerY - state.smoothY) * easing * 0.5;
+  state.orbitYaw += (state.targetYaw - state.orbitYaw) * easing * 0.45;
+  state.orbitPitch += (state.targetPitch - state.orbitPitch) * easing * 0.45;
+  state.zoom += (state.targetZoom - state.zoom) * easing * 0.38;
   state.pulse *= Math.pow(0.92, delta / 16.67);
   state.warp *= Math.pow(0.96, delta / 16.67);
   updateAudioLevel();
@@ -292,6 +346,8 @@ function render(now) {
   gl.uniform2f(uniforms.particles.pointer, state.smoothX, state.smoothY);
   gl.uniform1f(uniforms.particles.form, state.currentForm);
   gl.uniform1f(uniforms.particles.pulse, state.pulse + state.warp);
+  gl.uniform2f(uniforms.particles.orbit, state.orbitYaw, state.orbitPitch);
+  gl.uniform1f(uniforms.particles.zoom, state.zoom);
   gl.uniform1f(
     uniforms.particles.pixelRatio,
     Math.min(window.devicePixelRatio || 1, 1.8),
@@ -312,6 +368,7 @@ function render(now) {
       Math.sin(time * 1.7) * 0.09 +
       state.pulse * 0.16
     ).toFixed(2);
+    zoomReadout.textContent = `${state.zoom.toFixed(2)}×`;
     state.frames = 0;
     state.lastFpsUpdate = now;
   }
@@ -355,13 +412,18 @@ function createShader(context, type, source) {
   return shader;
 }
 
-canvas.addEventListener("pointermove", updatePointer);
-canvas.addEventListener("pointerdown", triggerPulse);
+canvas.addEventListener("pointermove", handlePointerMove);
+canvas.addEventListener("pointerdown", handlePointerDown);
+canvas.addEventListener("pointerup", handlePointerUp);
+canvas.addEventListener("pointercancel", handlePointerUp);
 canvas.addEventListener(
   "wheel",
   (event) => {
     event.preventDefault();
-    state.warp = Math.min(1.4, state.warp + Math.abs(event.deltaY) * 0.002);
+    state.targetZoom = Math.max(
+      0.55,
+      Math.min(3.2, state.targetZoom * Math.exp(-event.deltaY * 0.0012)),
+    );
   },
   { passive: false },
 );
@@ -494,6 +556,8 @@ function particleVertexShaderSource() {
   uniform float u_time;
   uniform float u_form;
   uniform float u_pulse;
+  uniform vec2 u_orbit;
+  uniform float u_zoom;
   uniform float u_pixelRatio;
   uniform float u_layer;
   uniform float u_audio;
@@ -543,7 +607,7 @@ function particleVertexShaderSource() {
       (a_seed.w - 0.5) * (0.12 + 1.3 * exp(-radial * 2.3)),
       sin(angle) * radial * 4.35
     );
-    galaxy.yz = rotate2d(1.5 + (u_pointer.y - 0.5) * 0.25) * galaxy.yz;
+    galaxy.yz = rotate2d(1.5) * galaxy.yz;
 
     float depth = (a_seed.w - 0.5) * 11.0;
     float radius = 0.72 + pow(a_seed.y, 0.72) * 2.65;
@@ -554,7 +618,7 @@ function particleVertexShaderSource() {
       sin(vortexAngle) * radius,
       depth
     );
-    vortex.xy = rotate2d(-0.18 + (u_pointer.x - 0.5) * 0.3) * vortex.xy;
+    vortex.xy = rotate2d(-0.18) * vortex.xy;
 
     float terrainX = (a_seed.x - 0.5) * 10.5;
     float terrainZ = (a_seed.y - 0.5) * 8.5;
@@ -563,7 +627,7 @@ function particleVertexShaderSource() {
       cos(terrainZ * 1.6 - time * 0.44) * 0.34 +
       sin((terrainX + terrainZ) * 2.3 + time * 0.35) * 0.14;
     vec3 terrain = vec3(terrainX, terrainY - 0.65 + (a_seed.z - 0.5) * 0.1, terrainZ);
-    terrain.yz = rotate2d(0.45 + (u_pointer.y - 0.5) * 0.12) * terrain.yz;
+    terrain.yz = rotate2d(1.5) * terrain.yz;
 
     float toVortex = smoothstep(0.0, 1.0, clamp(u_form, 0.0, 1.0));
     float toTerrain = smoothstep(1.0, 2.0, clamp(u_form, 1.0, 2.0));
@@ -572,14 +636,14 @@ function particleVertexShaderSource() {
     float pulseWave = sin(length(position) * 3.5 - time * 5.0) * 0.07 * u_pulse;
     position *= 1.0 + u_pulse * 0.08;
     position += normalize(position + 0.001) * pulseWave;
-    position.xz = rotate2d(time * 0.015 + (u_pointer.x - 0.5) * 0.35) * position.xz;
-    position.xy = rotate2d((u_pointer.y - 0.5) * 0.14) * position.xy;
+    position.xz = rotate2d(u_orbit.x) * position.xz;
+    position.yz = rotate2d(u_orbit.y) * position.yz;
 
     float cameraDistance = mix(7.1, 8.2, toVortex);
     position.z -= cameraDistance;
 
     float visibleDepth = max(0.18, -position.z);
-    float focal = 1.9;
+    float focal = 1.9 * u_zoom;
     float aspect = u_resolution.x / u_resolution.y;
     vec2 ndc = vec2(position.x * focal / aspect, position.y * focal) / visibleDepth;
 

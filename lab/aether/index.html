@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261202-5" />
+    <link rel="stylesheet" href="./styles.css?v=20261202-7" />
   </head>
   <body>
     <canvas id="universe" aria-label="可交互的粒子星群"></canvas>
@@ -68,13 +68,17 @@
           <span>FRAME</span>
           <strong id="fps-readout">-- FPS</strong>
         </div>
+        <div>
+          <span>ZOOM</span>
+          <strong id="zoom-readout">1.00×</strong>
+        </div>
       </aside>
     </main>
 
     <footer class="control-bar">
       <p class="hint">
         <span class="orbit-icon" aria-hidden="true"></span>
-        移动视角 · 点击释放冲击波 · 滚轮加速
+        拖拽旋转 · 滚轮缩放 · 点击释放冲击波
       </p>
       <div class="controls">
         <button id="sound-button" type="button">
@@ -96,6 +100,6 @@
 
     <p class="sr-only" id="mode-status" aria-live="polite"></p>
 
-    <script src="./universe.js?v=20261202-5"></script>
+    <script src="./universe.js?v=20261202-7"></script>
   </body>
 </html>

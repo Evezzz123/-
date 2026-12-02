@@ -44,6 +44,10 @@ a {
   touch-action: none;
 }
 
+body.is-dragging #universe {
+  cursor: grabbing;
+}
+
 .grain {
   position: fixed;
   inset: 0;
