@@ -2,10 +2,6 @@ const canvas = document.querySelector("#universe");
 const particleCountLabel = document.querySelector("#particle-count");
 const formNumber = document.querySelector("#form-number");
 const formButtons = [...document.querySelectorAll(".form-button")];
-const chapterNumber = document.querySelector("#chapter-number");
-const chapterName = document.querySelector("#chapter-name");
-const chapterLine = document.querySelector("#chapter-line");
-const chapterNote = document.querySelector("#chapter-note");
 const energyReadout = document.querySelector("#energy-readout");
 const fpsReadout = document.querySelector("#fps-readout");
 const zoomReadout = document.querySelector("#zoom-readout");
@@ -125,23 +121,14 @@ const formColors = [
   ["#ff7b48", "255, 123, 72"],
 ];
 
-const scenes = [
+const sceneAudio = [
   {
-    name: "GRAVITY",
-    line: "一些光，<br>正在靠近。",
-    note: "黑暗不是空的，它只是还没有被看见。",
     filter: 520,
   },
   {
-    name: "VORTEX",
-    line: "所有旋转，<br>最后都朝向中心。",
-    note: "越靠近，越分不清终点和开始。",
     filter: 780,
   },
   {
-    name: "TIDE",
-    line: "没有岸，<br>只有起伏的光。",
-    note: "远处的波纹，正慢慢靠近。",
     filter: 410,
   },
 ];
@@ -167,15 +154,9 @@ function setForm(index) {
   document.documentElement.style.setProperty("--accent", color);
   document.documentElement.style.setProperty("--accent-rgb", rgb);
 
-  const scene = scenes[index];
-  chapterNumber.textContent = String(index + 1).padStart(2, "0");
-  chapterName.textContent = scene.name;
-  chapterLine.innerHTML = scene.line;
-  chapterNote.textContent = scene.note;
-
   if (state.audio?.filter) {
     state.audio.filter.frequency.linearRampToValueAtTime(
-      scene.filter,
+      sceneAudio[index].filter,
       state.audio.context.currentTime + 0.8,
     );
   }
@@ -540,8 +521,8 @@ function backgroundFragmentShaderSource() {
   }
 
   vec3 formColor(float shift) {
-    vec3 acid = vec3(0.62, 0.98, 0.18);
-    vec3 ice = vec3(0.25, 0.82, 1.0);
+    vec3 acid = vec3(0.34, 1.0, 0.60);
+    vec3 ice = vec3(0.22, 0.62, 1.0);
     vec3 fire = vec3(1.0, 0.33, 0.12);
     float betweenA = smoothstep(0.0, 1.0, clamp(u_form, 0.0, 1.0));
     float betweenB = smoothstep(1.0, 2.0, clamp(u_form, 1.0, 2.0));
@@ -564,6 +545,11 @@ function backgroundFragmentShaderSource() {
 
     float beam = exp(-abs(centered.y + 0.15) * 18.0);
     color += formColor(0.12) * beam * smoothstep(0.1, 1.0, cloudB);
+
+    float ringRadius = length(centered * vec2(1.0, 1.12));
+    float ring = exp(-abs(ringRadius - 0.47) * 92.0);
+    float ringBreakup = 0.35 + 0.65 * smoothstep(-0.2, 0.8, sin(atan(centered.y, centered.x) * 3.0 - u_time * 0.08));
+    color += formColor(0.09) * ring * ringBreakup;
 
     vec2 pointer = u_pointer - 0.5;
     pointer.x *= u_resolution.x / u_resolution.y;
@@ -640,17 +626,41 @@ function particleVertexShaderSource() {
     float angle = arm * 2.0944 + radial * 6.4 + time * (0.075 + radial * 0.035);
     angle += (a_seed.z - 0.5) * 0.55;
 
-    vec3 galaxy = vec3(
+    vec3 galaxyCore = vec3(
       cos(angle) * radial * 4.35,
       (a_seed.w - 0.5) * (0.12 + 1.3 * exp(-radial * 2.3)),
       sin(angle) * radial * 4.35
     );
+
+    float haloAngle = a_seed.y * 6.28318 + time * 0.03;
+    float haloRadius = mix(3.3, 6.8, pow(a_seed.z, 0.72));
+    vec3 halo = vec3(
+      cos(haloAngle) * haloRadius,
+      (a_seed.x - 0.5) * haloRadius * 0.42,
+      sin(haloAngle) * haloRadius
+    );
+
+    float satelliteAngle = a_seed.x * 6.28318 + time * 0.09;
+    float satelliteRadius = 3.65 + (a_seed.y - 0.5) * 0.25;
+    satelliteRadius += sin(satelliteAngle * 3.0) * 0.2;
+    vec3 satellite = vec3(
+      cos(satelliteAngle) * satelliteRadius,
+      (a_seed.z - 0.5) * 0.18,
+      sin(satelliteAngle) * satelliteRadius
+    );
+
+    float haloMask = smoothstep(0.78, 0.8, a_seed.w) * (1.0 - smoothstep(0.89, 0.91, a_seed.w));
+    float satelliteMask = smoothstep(0.91, 0.92, a_seed.w);
+    vec3 galaxy = mix(galaxyCore, halo, haloMask);
+    galaxy = mix(galaxy, satellite, satelliteMask);
     galaxy.yz = rotate2d(1.5) * galaxy.yz;
 
     float depth = (a_seed.w - 0.5) * 11.0;
     float radius = 0.72 + pow(a_seed.y, 0.72) * 2.65;
     radius += sin(depth * 0.8 + time * 1.1) * 0.15;
     float vortexAngle = a_seed.x * 6.28318 + time * (0.3 + radial * 0.24) + depth * 0.31;
+    float filament = pow(0.5 + 0.5 * cos(vortexAngle * 5.0 + depth * 2.2), 12.0);
+    radius += filament * 0.22;
     vec3 vortex = vec3(
       cos(vortexAngle) * radius,
       sin(vortexAngle) * radius,
@@ -664,6 +674,7 @@ function particleVertexShaderSource() {
       sin(terrainX * 1.25 + time * 0.55) * 0.42 +
       cos(terrainZ * 1.6 - time * 0.44) * 0.34 +
       sin((terrainX + terrainZ) * 2.3 + time * 0.35) * 0.14;
+    terrainY += smoothstep(0.91, 0.92, a_seed.z) * (0.2 + a_seed.w * 1.25);
     vec3 terrain = vec3(terrainX, terrainY - 0.65 + (a_seed.z - 0.5) * 0.1, terrainZ);
     terrain.yz = rotate2d(1.5) * terrain.yz;
 
@@ -697,7 +708,11 @@ function particleVertexShaderSource() {
     float colorSeed = fract(a_seed.x * 7.13 + a_seed.y * 3.71 + time * 0.03);
     vec3 color = mix(paletteA(colorSeed), paletteB(colorSeed), toVortex);
     color = mix(color, paletteC(colorSeed), toTerrain);
-    color += vec3(0.25) * pow(1.0 - radial, 4.0);
+    color += vec3(1.0, 0.94, 0.82) * pow(max(0.0, 1.0 - radial * 3.4), 7.0) * 1.4;
+    color += vec3(0.34, 0.72, 0.88) * haloMask * 0.64;
+    color += vec3(1.0, 0.34, 0.08) * satelliteMask * 0.95;
+    color += paletteB(colorSeed) * filament * 0.7 * toVortex;
+    color += vec3(1.0, 0.45, 0.16) * smoothstep(0.97, 0.99, a_seed.z) * 0.8;
 
     v_color = color;
     v_alpha = distanceFade * mix(0.07, 0.92, u_layer);

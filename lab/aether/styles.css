@@ -165,52 +165,11 @@ body.is-pressed .ambient-cursor {
   pointer-events: none;
 }
 
-.chapter-copy {
-  position: absolute;
-  left: clamp(24px, 5.4vw, 82px);
-  top: 126px;
-  width: 280px;
-}
-
-.chapter-label {
-  margin: 0 0 20px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: 8px;
-  letter-spacing: 0.13em;
-}
-
-.chapter-label::before {
-  content: "";
-  width: 28px;
-  height: 1px;
-  background: currentColor;
-}
-
-.chapter-line {
-  margin: 0;
-  font-size: clamp(1.5rem, 2.4vw, 2.4rem);
-  line-height: 1.22;
-  letter-spacing: -0.045em;
-  font-weight: 500;
-}
-
-.chapter-note {
-  max-width: 230px;
-  margin: 18px 0 0;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.7;
-}
-
 .intro {
   position: absolute;
   left: clamp(24px, 5.4vw, 82px);
   bottom: 13vh;
-  width: min(550px, 44vw);
+  width: min(460px, 40vw);
 }
 
 .stage::after {
@@ -239,7 +198,7 @@ body.is-pressed .ambient-cursor {
   margin: 0;
   display: flex;
   flex-direction: column;
-  font-size: clamp(8rem, 19vw, 20rem);
+  font-size: clamp(7rem, 14vw, 14rem);
   line-height: 0.62;
   letter-spacing: -0.13em;
   font-weight: 800;
@@ -553,24 +512,6 @@ body.is-pressed .ambient-cursor {
     left: 20px;
     bottom: 18vh;
     width: calc(100% - 40px);
-  }
-
-  .chapter-copy {
-    left: 20px;
-    top: 92px;
-    width: 210px;
-  }
-
-  .chapter-label {
-    margin-bottom: 12px;
-  }
-
-  .chapter-line {
-    font-size: 1.3rem;
-  }
-
-  .chapter-note {
-    display: none;
   }
 
   .eyebrow {
