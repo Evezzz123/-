@@ -8,8 +8,8 @@ const soundButton = document.querySelector("#sound-button");
 const soundLabel = document.querySelector("#sound-label");
 const viewButton = document.querySelector("#view-button");
 const saveButton = document.querySelector("#save-button");
-const hideButton = document.querySelector("#hide-button");
-const showButton = document.querySelector("#show-button");
+const immersiveButton = document.querySelector("#immersive-button");
+const modeStatus = document.querySelector("#mode-status");
 const cursor = document.querySelector("#ambient-cursor");
 const isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
 
@@ -243,8 +243,13 @@ function saveFrame() {
   }, "image/png");
 }
 
-function toggleInterface() {
-  document.body.classList.toggle("interface-hidden");
+function setImmersive(enabled) {
+  document.body.classList.toggle("immersive-mode", enabled);
+  modeStatus.textContent = enabled ? "沉浸模式，按 Escape 退出。" : "";
+}
+
+function toggleImmersive() {
+  setImmersive(!document.body.classList.contains("immersive-mode"));
 }
 
 function render(now) {
@@ -367,15 +372,18 @@ formButtons.forEach((button) => {
 soundButton.addEventListener("click", toggleSound);
 viewButton.addEventListener("click", resetView);
 saveButton.addEventListener("click", saveFrame);
-hideButton.addEventListener("click", toggleInterface);
-showButton.addEventListener("click", toggleInterface);
+immersiveButton.addEventListener("click", toggleImmersive);
 
 window.addEventListener("keydown", (event) => {
   const key = event.key.toLowerCase();
   if (key === "f") setForm((state.targetForm + 1) % 3);
   if (key === "s") toggleSound();
-  if (key === "h") toggleInterface();
+  if (key === "i") toggleImmersive();
   if (key === "0") resetView();
+  if (event.key === "Escape" && document.body.classList.contains("immersive-mode")) {
+    event.preventDefault();
+    setImmersive(false);
+  }
 });
 window.addEventListener("resize", resize);
 

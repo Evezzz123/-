@@ -423,44 +423,36 @@ body.is-pressed .ambient-cursor {
   animation-delay: -480ms;
 }
 
-.show-interface {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 10;
-  padding: 10px 14px;
-  color: var(--light);
-  background: rgba(2, 3, 3, 0.55);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-family: var(--mono);
-  font-size: 9px;
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 300ms ease;
-  backdrop-filter: blur(10px);
-}
-
-.interface-hidden .topbar,
-.interface-hidden .stage,
-.interface-hidden .control-bar,
-.interface-hidden .ambient-cursor {
+.immersive-mode .topbar,
+.immersive-mode .stage,
+.immersive-mode .control-bar,
+.immersive-mode .grain {
   opacity: 0;
   pointer-events: none;
 }
 
-.interface-hidden .topbar {
+.immersive-mode .topbar {
   transform: translateY(-12px);
 }
 
-.interface-hidden .control-bar {
+.immersive-mode .control-bar {
   transform: translateY(12px);
 }
 
-.interface-hidden .show-interface {
-  opacity: 1;
-  pointer-events: auto;
+.immersive-mode #universe {
+  cursor: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .preview-mode #universe {
@@ -471,10 +463,6 @@ body.is-pressed .ambient-cursor {
 .preview-mode .stage,
 .preview-mode .control-bar,
 .preview-mode .ambient-cursor,
-.preview-mode .show-interface {
-  display: none;
-}
-
 @keyframes reveal {
   to {
     opacity: 1;
@@ -577,10 +565,6 @@ body.is-pressed .ambient-cursor {
     display: none;
   }
 
-  .show-interface {
-    right: 14px;
-    bottom: 14px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
