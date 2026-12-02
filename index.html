@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Evezzz 的个人主页，记录 Web 开发、AI 应用与自动化实验。"
+    />
+    <meta name="theme-color" content="#f3f0e8" />
+    <title>Evezzz — Learning, building, sharing.</title>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="回到首页">
+        <span class="brand-mark">E</span>
+        <span>Evezzz</span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="#about">关于</a>
+        <a href="#focus">方向</a>
+        <a href="#work">项目</a>
+      </nav>
+
+      <a class="header-link" href="mailto:evejxzuo@outlook.com">
+        联系我
+        <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            BUILDING IN PUBLIC · 2026
+          </p>
+          <h1 id="hero-title" class="reveal">
+            把想法变成<br />
+            <span class="accent">能被看见</span>
+            <br />的作品。
+          </h1>
+          <p class="hero-intro reveal">
+            你好，我是 Evezzz。这里是我的数字工作台，用来记录
+            Web 开发、AI 应用和自动化方向的学习与实验。
+          </p>
+          <div class="hero-actions reveal">
+            <a class="button button-primary" href="#work">
+              查看正在做的事
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              class="button button-quiet"
+              href="https://github.com/Evezzz123"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="Evezzz 的抽象个人标识">
+          <div class="orbit orbit-one" aria-hidden="true"></div>
+          <div class="orbit orbit-two" aria-hidden="true"></div>
+          <div class="portrait">
+            <span class="portrait-label">EV</span>
+            <span class="portrait-sub">LEARN / MAKE / SHARE</span>
+          </div>
+          <span class="floating-note note-one">CURIOUS</span>
+          <span class="floating-note note-two">01 — 无限可能</span>
+          <span class="visual-star" aria-hidden="true">✦</span>
+        </div>
+      </section>
+
+      <section id="about" class="about section-shell">
+        <div class="section-index reveal">01 / 关于</div>
+        <div class="about-content">
+          <h2 class="reveal">现在还是起点，<br />但每一步都会留在这里。</h2>
+          <div class="about-details reveal">
+            <p>
+              我正在建立自己的技术作品集。比起罗列陌生的标签，我更想通过一个个真实项目，
+              记录问题如何被发现、想法如何被拆解，以及代码如何变成可以使用的产品。
+            </p>
+            <p>
+              这个主页会持续更新。你可以关注我的 GitHub，见证第一批作品从零出现。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="focus" class="focus section-shell" aria-labelledby="focus-title">
+        <div class="section-heading">
+          <div>
+            <div class="section-index reveal">02 / 探索方向</div>
+            <h2 id="focus-title" class="reveal">保持好奇，持续构建。</h2>
+          </div>
+          <p class="section-lead reveal">
+            不给自己设限，先从一个具体问题出发，再选择合适的技术把它解决。
+          </p>
+        </div>
+
+        <div class="focus-grid">
+          <article class="focus-card reveal">
+            <span class="card-number">A</span>
+            <div class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" role="img">
+                <path d="M5 6h22v20H5z" />
+                <path d="M5 11h22M10 6v20" />
+              </svg>
+            </div>
+            <h3>Web 体验</h3>
+            <p>把信息、功能和视觉，整理成清晰、好用、有记忆点的网页体验。</p>
+            <span class="card-tag">INTERFACE</span>
+          </article>
+
+          <article class="focus-card reveal">
+            <span class="card-number">B</span>
+            <div class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" role="img">
+                <path d="M16 4v5M16 23v5M4 16h5M23 16h5" />
+                <circle cx="16" cy="16" r="7" />
+                <circle cx="16" cy="16" r="2" />
+              </svg>
+            </div>
+            <h3>AI 应用</h3>
+            <p>探索模型能力与真实需求之间的连接，做出真正能解决问题的小工具。</p>
+            <span class="card-tag">INTELLIGENCE</span>
+          </article>
+
+          <article class="focus-card reveal">
+            <span class="card-number">C</span>
+            <div class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" role="img">
+                <path d="m7 10-4 6 4 6M25 10l4 6-4 6M19 5l-6 22" />
+              </svg>
+            </div>
+            <h3>自动化</h3>
+            <p>减少重复操作，让脚本和工作流接管琐碎任务，把时间留给更重要的创造。</p>
+            <span class="card-tag">WORKFLOW</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="work" class="work section-shell" aria-labelledby="work-title">
+        <div class="section-heading">
+          <div>
+            <div class="section-index reveal">03 / 项目实验室</div>
+            <h2 id="work-title" class="reveal">第一批作品，正在发生。</h2>
+          </div>
+          <a
+            class="text-link reveal"
+            href="https://github.com/Evezzz123?tab=repositories"
+            target="_blank"
+            rel="noreferrer"
+          >
+            在 GitHub 查看 →
+          </a>
+        </div>
+
+        <div class="project-list">
+          <article class="project project-live reveal">
+            <div class="project-art art-one" aria-hidden="true">
+              <span class="art-code">&lt;E /&gt;</span>
+              <span class="art-caption">THE BEGINNING</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span>PROJECT 001</span>
+                <span class="live-pill">正在构建</span>
+              </div>
+              <h3>个人数字主页</h3>
+              <p>你现在看到的页面。它是起点，也会成为所有后续项目的入口。</p>
+              <div class="project-stack">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-art art-two" aria-hidden="true">
+              <span class="art-word">IDEA</span>
+              <span class="art-arrow">↗</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span>PROJECT 002</span>
+                <span>筹备中</span>
+              </div>
+              <h3>下一个有趣的东西</h3>
+              <p>这里留给第一个真正解决问题的项目。好作品不需要从宏大开始。</p>
+              <div class="project-stack">
+                <span>TO BE BUILT</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact section-shell" aria-labelledby="contact-title">
+        <div class="contact-card reveal">
+          <p class="eyebrow">有一个想法？</p>
+          <h2 id="contact-title">一起把它做出来。</h2>
+          <a class="contact-email" href="mailto:evejxzuo@outlook.com">
+            evejxzuo@outlook.com
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span id="year">2026</span> Evezzz</p>
+      <p>Designed with curiosity.</p>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
