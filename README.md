@@ -4,7 +4,7 @@
 
 在线访问：<https://evezzz123.github.io/-/>
 
-交互实验：<https://evezzz123.github.io/-/lab/aether/>
+交互实验：<https://evezzz123.github.io/-/lab/aether/index.html>
 
 ## 本地预览
 
