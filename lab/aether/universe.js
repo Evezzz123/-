@@ -534,7 +534,7 @@ function particleVertexShaderSource() {
       (a_seed.w - 0.5) * (0.12 + 1.3 * exp(-radial * 2.3)),
       sin(angle) * radial * 4.35
     );
-    galaxy.yz = rotate2d(0.26 + (u_pointer.y - 0.5) * 0.25) * galaxy.yz;
+    galaxy.yz = rotate2d(1.5 + (u_pointer.y - 0.5) * 0.25) * galaxy.yz;
 
     float depth = (a_seed.w - 0.5) * 11.0;
     float radius = 0.72 + pow(a_seed.y, 0.72) * 2.65;
