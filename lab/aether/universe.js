@@ -370,10 +370,10 @@ formButtons.forEach((button) => {
   button.addEventListener("click", () => setForm(Number(button.dataset.form)));
 });
 
-soundButton.addEventListener("click", toggleSound);
-viewButton.addEventListener("click", resetView);
-saveButton.addEventListener("click", saveFrame);
-immersiveButton.addEventListener("click", toggleImmersive);
+soundButton?.addEventListener("click", toggleSound);
+viewButton?.addEventListener("click", resetView);
+saveButton?.addEventListener("click", saveFrame);
+immersiveButton?.addEventListener("click", toggleImmersive);
 
 window.addEventListener("keydown", (event) => {
   const key = event.key.toLowerCase();
