@@ -12,6 +12,10 @@ python -m http.server 8000
 
 然后访问 `http://localhost:8000`。
 
+## 在线部署
+
+推送到 `main` 分支后，GitHub Actions 会自动把主页发布到 GitHub Pages。
+
 ## 修改内容
 
 - 个人介绍、项目名称和文案：编辑 `index.html`
