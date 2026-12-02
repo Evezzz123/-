@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="星群：由十二万颗粒子组成的实时交互空间。"
+    />
+    <meta name="theme-color" content="#020303" />
+    <title>星群 — Evezzz Lab</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="universe" aria-label="可交互的粒子星群"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="ambient-cursor" id="ambient-cursor" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="back-link" href="../../index.html">
+        <span aria-hidden="true">←</span>
+        返回
+      </a>
+      <p>AETHER / GENERATIVE FIELD / 01</p>
+      <p class="live-label"><span aria-hidden="true"></span> REAL-TIME</p>
+    </header>
+
+    <main class="stage">
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow">
+          <span id="particle-count">120,000</span> PARTICLES · LIVING SYSTEM
+        </p>
+        <h1 id="title">星<br /><em>群</em></h1>
+        <p class="description">
+          这不是一段视频。移动、滚动、点击，都会改变眼前的空间。
+        </p>
+      </section>
+
+      <nav class="form-nav" aria-label="空间形态">
+        <p>FORM / <span id="form-number">01</span></p>
+        <button class="form-button is-active" type="button" data-form="0">
+          <span>01</span>
+          星际
+        </button>
+        <button class="form-button" type="button" data-form="1">
+          <span>02</span>
+          漩涡
+        </button>
+        <button class="form-button" type="button" data-form="2">
+          <span>03</span>
+          星海
+        </button>
+      </nav>
+
+      <aside class="telemetry" aria-label="实时参数">
+        <div>
+          <span>ENERGY</span>
+          <strong id="energy-readout">0.82</strong>
+        </div>
+        <div>
+          <span>FRAME</span>
+          <strong id="fps-readout">-- FPS</strong>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="control-bar">
+      <p class="hint">
+        <span class="orbit-icon" aria-hidden="true"></span>
+        移动视角 · 点击释放冲击波 · 滚轮加速
+      </p>
+      <div class="controls">
+        <button id="sound-button" type="button">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="sound-label">开启声音</span>
+          <kbd>S</kbd>
+        </button>
+        <button id="save-button" type="button">保存画面</button>
+        <button id="hide-button" type="button">
+          <span>隐藏界面</span>
+          <kbd>H</kbd>
+        </button>
+      </div>
+    </footer>
+
+    <button class="show-interface" id="show-button" type="button">
+      显示界面
+    </button>
+
+    <script src="./universe.js"></script>
+  </body>
+</html>
