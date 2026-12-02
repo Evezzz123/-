@@ -144,6 +144,7 @@ function triggerPulse(event) {
 }
 
 function resetView() {
+  setForm(0);
   state.pointerX = 0.5;
   state.pointerY = 0.5;
   state.smoothX = 0.5;
